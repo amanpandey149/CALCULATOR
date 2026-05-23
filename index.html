@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra-Premium Cyberpunk Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Orbitron for digital look, Poppins for clean UI text -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Intro System -->
+    <div class="loader-container" id="loader">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">INITIALIZING SYSTEM...</div>
+    </div>
+
+    <!-- Animated Background Elements -->
+    <div class="particles-bg" id="particles"></div>
+    <div class="mouse-glow" id="mouse-glow"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- UI Top Controls -->
+    <div class="top-controls">
+        <button class="control-btn" id="theme-toggle" aria-label="Toggle Theme">
+            <i class="fas fa-sun"></i>
+        </button>
+        <button class="control-btn" id="history-toggle" aria-label="Toggle History">
+            <i class="fas fa-history"></i>
+        </button>
+    </div>
+
+    <!-- History Panel Slide-out -->
+    <aside class="history-panel" id="history-panel">
+        <div class="history-header">
+            <h3><i class="fas fa-clock"></i> History</h3>
+            <button class="close-btn" id="history-close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="history-content" id="history-list">
+            <!-- History items will be injected here via JavaScript -->
+        </div>
+        <button class="clear-history-btn" id="clear-history">Clear History</button>
+    </aside>
+
+    <!-- Main Calculator Wrapper (Handles 3D Tilt) -->
+    <main class="wrapper">
+        <div class="calculator-container" id="calculator-3d">
+            <div class="rgb-border">
+                <div class="calculator-inner">
+                    
+                    <!-- Calculator Display Screen -->
+                    <div class="display">
+                        <div class="expression-preview" id="expression-preview"></div>
+                        <div class="current-operand" id="current-operand">0</div>
+                    </div>
+
+                    <!-- Calculator Keypad Grid -->
+                    <div class="keypad">
+                        <button class="btn action" data-action="clear">AC</button>
+                        <button class="btn action" data-action="delete"><i class="fas fa-backspace"></i></button>
+                        <button class="btn action" data-action="percent">%</button>
+                        <button class="btn operator" data-action="operator" data-value="/">÷</button>
+
+                        <button class="btn number" data-value="7">7</button>
+                        <button class="btn number" data-value="8">8</button>
+                        <button class="btn number" data-value="9">9</button>
+                        <button class="btn operator" data-action="operator" data-value="*">×</button>
+
+                        <button class="btn number" data-value="4">4</button>
+                        <button class="btn number" data-value="5">5</button>
+                        <button class="btn number" data-value="6">6</button>
+                        <button class="btn operator" data-action="operator" data-value="-">−</button>
+
+                        <button class="btn number" data-value="1">1</button>
+                        <button class="btn number" data-value="2">2</button>
+                        <button class="btn number" data-value="3">3</button>
+                        <button class="btn operator" data-action="operator" data-value="+">+</button>
+
+                        <button class="btn number zero-btn" data-value="0">0</button>
+                        <button class="btn number" data-value=".">.</button>
+                        <button class="btn equals" data-action="calculate">=</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
